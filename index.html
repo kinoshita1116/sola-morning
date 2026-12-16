@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sola — 毎朝、やりたくて目が覚める</title>
+  <meta name="description" content="アラームで無理やり起きるのではなく、前日の午後と夜を整え、「今朝やりたいこと」で自然に起きるための超シンプル・モーニングコンパニオン。" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sola" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-phase="morning">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <img src="./icons/icon.svg" alt="Sola" class="brand-mark" width="32" height="32" />
+      <div class="brand-text">
+        <span class="brand-name">Sola</span>
+        <span id="headerDate" class="brand-date">--</span>
+      </div>
+    </div>
+
+    <div id="phaseSwitcher" class="phase-switcher" role="tablist" aria-label="時間帯モード">
+      <button id="phaseMorningBtn" type="button" class="phase-btn" role="tab" data-phase-target="morning" aria-selected="true">朝</button>
+      <button id="phaseDayBtn" type="button" class="phase-btn" role="tab" data-phase-target="day" aria-selected="false">日中</button>
+      <button id="phaseNightBtn" type="button" class="phase-btn" role="tab" data-phase-target="night" aria-selected="false">夜</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ================================================================
+         TAB 1: きょう（時間帯で自動切替）
+         ================================================================ -->
+    <section id="viewToday" class="view is-active" aria-label="きょうのガイド">
+      <!-- 1A. MORNING PHASE -->
+      <div id="panelMorning" class="phase-panel" style="display: flex; flex-direction: column; gap: 18px;">
+        <article class="card card-hero">
+          <p class="hero-eyebrow">GOOD MORNING</p>
+          <h1 id="morningHeroHeading" class="hero-title">おはよう。今朝やりたいこと</h1>
+          <p id="morningSparkText" class="spark-quote is-empty"></p>
+          <div id="morningSparkEditor" class="hidden" style="display: flex; flex-direction: column; gap: 10px;">
+            <textarea id="morningSparkInput" rows="2" class="text-input" placeholder="例：お気に入りのコーヒーを淹れて15分だけ本を読む" maxlength="80" style="resize: none;"></textarea>
+          </div>
+          <div class="spark-actions">
+            <button id="morningSparkDoneBtn" type="button" class="btn btn-primary">今朝のやりたいことを始める</button>
+            <button id="morningSparkEditBtn" type="button" class="btn btn-ghost">書き換える</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <span>今朝の調子は？</span>
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-muted); font-weight: 500;">
+              起床
+              <input id="wakeTimeInput" type="time" class="time-input-inline" aria-label="今朝の起床時刻" />
+            </label>
+          </div>
+          <div class="mood-grid" role="group" aria-label="今朝の調子">
+            <button type="button" class="mood-btn" data-mood="5" aria-pressed="false">
+              <span class="mood-icon" aria-hidden="true">☀️</span>
+              <span class="mood-label">絶好調</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="4" aria-pressed="false">
+              <span class="mood-icon" aria-hidden="true">🌤️</span>
+              <span class="mood-label">スッキリ</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="3" aria-pressed="false">
+              <span class="mood-icon" aria-hidden="true">⛅</span>
+              <span class="mood-label">ふつう</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="2" aria-pressed="false">
+              <span class="mood-icon" aria-hidden="true">☁️</span>
+              <span class="mood-label">少し重い</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="1" aria-pressed="false">
+              <span class="mood-icon" aria-hidden="true">🌫️</span>
+              <span class="mood-label">つらい</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <span>起きて30分のウォームアップ</span>
+            <span id="morningCheckCount" class="section-meta">0 / 2</span>
+          </div>
+          <div class="check-list">
+            <button id="checkLightBtn" type="button" class="check-row" data-habit="morningLight" aria-pressed="false">
+              <span class="check-circle" aria-hidden="true">✓</span>
+              <span class="check-copy">
+                <span class="check-title">明るい光・朝日を浴びた</span>
+                <span class="check-desc">スマート照明を全開にするか、カーテンを開けて脳のスイッチON</span>
+              </span>
+            </button>
+            <button id="checkBreakfastBtn" type="button" class="check-row" data-habit="steadyBreakfast" aria-pressed="false">
+              <span class="check-circle" aria-hidden="true">✓</span>
+              <span class="check-copy">
+                <span class="check-title">午前がだるくならない朝食にした</span>
+                <span class="check-desc">卵・納豆・ご飯・プロテイン等（菓子パンだけ・欠食を避ける）</span>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 1B. DAYTIME PHASE -->
+      <div id="panelDay" class="phase-panel hidden" style="display: flex; flex-direction: column; gap: 18px;">
+        <article class="card card-hero">
+          <p class="hero-eyebrow">AFTERNOON FOCUS</p>
+          <h1 class="hero-title">今日のカフェイン締切</h1>
+          <div class="countdown-display">
+            <span id="caffeineCutoffClock" class="countdown-time">--:--</span>
+            <span id="caffeineCountdownText" class="countdown-status">計算中...</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div id="caffeineProgressFill" class="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+          <p id="caffeineHelperText" class="hero-sub">
+            今夜の目標就寝から逆算して、深い眠りを守るラインを出しています。
+          </p>
+          <button id="checkCaffeineBtn" type="button" class="check-row" data-habit="caffeineOk" aria-pressed="false">
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span class="check-copy">
+              <span class="check-title">今日は締切以降のカフェインを控えた</span>
+              <span class="check-desc">締切後は水・麦茶・ルイボスティー・デカフェに切替</span>
+            </span>
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <span>夜の眠気を自然に作る</span>
+            <span class="section-meta">デスクワーク対策</span>
+          </div>
+          <button id="checkMoveBtn" type="button" class="check-row" data-habit="dayMove" aria-pressed="false">
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span class="check-copy">
+              <span class="check-title">今日、15分だけ体を動かした</span>
+              <span class="check-desc">外を歩く・階段を使う・軽いストレッチだけでも翌朝の覚醒度が上がる</span>
+            </span>
+          </button>
+        </article>
+      </div>
+
+      <!-- 1C. NIGHT PHASE (CORE ROOT-CAUSE SOLVER) -->
+      <div id="panelNight" class="phase-panel hidden" style="display: flex; flex-direction: column; gap: 18px;">
+        <article class="card card-hero">
+          <p class="hero-eyebrow">WIND DOWN</p>
+          <h1 class="hero-title">明日の朝、最初にやりたいことは？</h1>
+          <p class="hero-sub">
+            「起きなきゃ」を「早くこれをやりたい」に変えて、スマホ寝落ちを手放す1分儀式。
+          </p>
+
+          <textarea
+            id="tomorrowSparkInput"
+            rows="2"
+            class="text-input"
+            placeholder="例：お気に入りのコーヒーを淹れて、15分だけ本を読む"
+            maxlength="80"
+            style="resize: none;"
+          ></textarea>
+
+          <div class="preset-chips" aria-label="アイデア候補">
+            <button type="button" class="preset-chip" data-preset="お気に入りのコーヒーをゆっくり淹れる">☕ 好きなコーヒーを淹れる</button>
+            <button type="button" class="preset-chip" data-preset="頭が冴えた状態で15分だけ自分の作業を進める">💻 15分だけ好きな作業</button>
+            <button type="button" class="preset-chip" data-preset="気になっていた本や記事を10分読む">📖 気になっていた本を読む</button>
+            <button type="button" class="preset-chip" data-preset="5分だけストレッチして気持ちよく体を伸ばす">🌿 5分ストレッチする</button>
+          </div>
+
+          <button id="goodnightBtn" type="button" class="btn btn-primary">
+            おやすみ（スマホを置く）
+          </button>
+        </article>
+
+        <article class="card">
+          <div class="section-heading">
+            <span>今週の段階シフト目標</span>
+            <span id="nightTargetSummary" class="section-meta">目標 01:30 就寝</span>
+          </div>
+          <div id="shiftLadder" class="shift-ladder" aria-label="就寝時刻の段階シフト"></div>
+          <p id="nightShiftHint" class="hero-sub" style="margin-top: 0;">
+            いきなり0時を目指さず、15〜30分ずつ無理なく前倒しします。
+          </p>
+          <div id="shiftAdvanceNudge" class="shift-nudge hidden">
+            <span id="shiftNudgeText">3日達成！目標就寝を15分だけ早めてみる？</span>
+            <button id="advanceShiftBtn" type="button" class="btn btn-soft" style="min-height: 36px; padding: 6px 12px; font-size: 12.5px;">15分早める</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         TAB 2: きろく（リズムのズレと7日推移）
+         ================================================================ -->
+    <section id="viewRecords" class="view" aria-label="きろくとふり返り">
+      <div style="padding: 4px 2px 0;">
+        <p class="hero-eyebrow">WEEKLY RHYTHM</p>
+        <h1 class="hero-title">リズムの整い具合</h1>
+      </div>
+
+      <article class="card">
+        <div class="stat-pair">
+          <div class="stat-box">
+            <span class="stat-label">平日・休日の起床差</span>
+            <span id="statJetlag" class="stat-value">3.0h</span>
+            <span id="statJetlagNote" class="stat-note">目標：1.0時間以内</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">おやすみ儀式</span>
+            <span id="statRitualStreak" class="stat-value">0日</span>
+            <span id="statRitualNote" class="stat-note">スマホを置いて就寝</span>
+          </div>
+        </div>
+        <div id="personalInsight" class="insight-banner">
+          まずは3日だけ、朝の調子と「おやすみ」を記録してみよう。自分の身体に一番効く習慣が見えてきます。
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="section-heading">
+          <span>直近7日間の朝の調子</span>
+          <span class="section-meta">☀️ 5段階</span>
+        </div>
+        <div id="energyChartWrap" class="chart-wrap"></div>
+        <div id="weekLogList" class="week-log-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="section-heading">
+          <span>目標ペースの調整</span>
+        </div>
+        <div class="settings-row">
+          <label for="settingTargetBedtime">今週の目標就寝時刻</label>
+          <input id="settingTargetBedtime" type="time" class="time-input-inline" />
+        </div>
+        <div class="settings-row">
+          <label for="settingTargetWake">目標起床時刻（平日・休日共通）</label>
+          <input id="settingTargetWake" type="time" class="time-input-inline" />
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border);">
+          <button id="exportDataBtn" type="button" class="btn btn-soft" style="flex: 1; min-height: 40px; font-size: 13px;">バックアップ保存</button>
+          <button id="importDataBtn" type="button" class="btn btn-soft" style="flex: 1; min-height: 40px; font-size: 13px;">データ復元</button>
+          <input id="importFileInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         TAB 3: ととのえる（初回1回だけの環境ハック＋裏側の科学）
+         ================================================================ -->
+    <section id="viewSetup" class="view" aria-label="環境設定と根拠">
+      <div style="padding: 4px 2px 0;">
+        <p class="hero-eyebrow">ONE-TIME SETUP</p>
+        <h1 class="hero-title">1回だけ設定して、毎日ラクに</h1>
+        <p class="hero-sub">意志に頼らず「環境」が勝手に朝を作ってくれる3つの初期設定です。</p>
+      </div>
+
+      <article class="card">
+        <div class="section-heading">
+          <span>環境ハック・チェックリスト</span>
+          <span id="setupCount" class="section-meta">0 / 3</span>
+        </div>
+        <div class="check-list">
+          <button id="setupSmartLightBtn" type="button" class="check-row" data-setup="smartLightDawn" aria-pressed="false">
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span class="check-copy">
+              <span class="check-title">スマート照明で「人工の夜明け」を自動化</span>
+              <span class="check-desc">遮光カーテンでも、起床30分前から部屋を明るくして自然に目覚める</span>
+            </span>
+          </button>
+          <button id="setupWatchBtn" type="button" class="check-row" data-setup="appleWatchSleep" aria-pressed="false">
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span class="check-copy">
+              <span class="check-title">iPhone / Apple Watch の睡眠集中モードを連動</span>
+              <span class="check-desc">夜の通知を自動オフ＆朝は手首の優しい振動で起きる</span>
+            </span>
+          </button>
+          <button id="setupPwaBtn" type="button" class="check-row" data-setup="pwaInstall" aria-pressed="false">
+            <span class="check-circle" aria-hidden="true">✓</span>
+            <span class="check-copy">
+              <span class="check-title">Sola を iPhone のホーム画面に追加</span>
+              <span class="check-desc">アプリと同じように1タップで開けるようにする</span>
+            </span>
+          </button>
+        </div>
+      </article>
+
+      <details class="accordion-item">
+        <summary>
+          <span>💡 スマート照明の設定レシピ（一番効きます）</span>
+          <span class="accordion-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="accordion-body">
+          <p style="margin: 0;">遮光カーテンで真っ暗なままアラーム音だけで起きると、脳が真夜中と錯覚して強い眠気が残ります。お持ちのスマート照明アプリ（SwitchBot / Philips Hue / Apple ホーム等）で、以下を1回だけスケジュール登録してください。</p>
+          <ol>
+            <li><strong>朝の「人工の夜明け」</strong>：起床30分前（例：<code>07:00</code>）に明るさ <strong>10%・暖色</strong> で自動点灯 → <code>07:30</code> に向けて <strong>100%・白昼色</strong> へ徐々に明るくする（フェード機能があれば30分に設定）。</li>
+            <li><strong>夜の「自動サンセット」</strong>：目標就寝の1時間前に明るさ <strong>30%・電球色</strong> へ自動で落とす。「あ、そろそろ休む時間だ」と身体が自然に気づけます。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-item">
+        <summary>
+          <span>⌚ iPhone &amp; Apple Watch 連動ガイド</span>
+          <span class="accordion-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="accordion-body">
+          <ol>
+            <li>iPhone の「ヘルスケア」アプリ → <strong>睡眠</strong> → <strong>フルスケジュール</strong> を開く。</li>
+            <li>「就寝準備」を <strong>60分前</strong> に設定すると、自動で睡眠集中モードがオンになり画面がシンプルになります。</li>
+            <li>Apple Watch を着けて寝る場合は、アラーム音をオフにして <strong>手首の振動（触覚）</strong> だけにすると、心臓に負担をかけず穏やかに目覚められます。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-item">
+        <summary>
+          <span>📱 iPhone のホーム画面にアプリとして追加する方法</span>
+          <span class="accordion-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="accordion-body">
+          <ol>
+            <li>このページを iPhone の <strong>Safari</strong> で開く（LINE内ブラウザの場合は右下の「Safariで開く」をタップ）。</li>
+            <li>画面下の <strong>共有ボタン（□に↑）</strong> をタップ。</li>
+            <li><strong>「ホーム画面に追加」</strong> → <strong>「追加」</strong> を押すと、アイコンがホーム画面に並びます。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="accordion-item">
+        <summary>
+          <span>🔬 裏側の設計根拠（見たい時だけ開く論文メモ）</span>
+          <span class="accordion-chevron" aria-hidden="true">▼</span>
+        </summary>
+        <div class="accordion-body">
+          <p style="margin: 0;">普段の画面は超シンプルにしていますが、Sola のすべてのステップは以下の査読済み論文に基づいています。</p>
+          <div class="paper-list">
+            <div class="paper-item">
+              <div class="paper-title">1. 朝の覚醒度は遺伝ではなく「睡眠・前日の運動・血糖値が安定する朝食」で決まる</div>
+              <div>Vallat et al. (2022) <em>Nature Communications</em> — <a class="paper-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9675783/" target="_blank" rel="noopener noreferrer">PMC全文を見る ↗</a></div>
+            </div>
+            <div class="paper-item">
+              <div class="paper-title">2. 起床30分前からの「人工の夜明け」が朝の眠気を有意に減らす</div>
+              <div>van de Werken et al. (2010) <em>Journal of Sleep Research</em> — <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/20408928/" target="_blank" rel="noopener noreferrer">PubMed ↗</a></div>
+            </div>
+            <div class="paper-item">
+              <div class="paper-title">3. 就寝前の発光スクリーンがメラトニンを抑え、翌朝の覚醒度を直接下げる</div>
+              <div>Chang et al. (2015) <em>PNAS</em> — <a class="paper-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820/" target="_blank" rel="noopener noreferrer">PMC全文を見る ↗</a></div>
+            </div>
+            <div class="paper-item">
+              <div class="paper-title">4. カフェインは就寝 8.8 時間前までが深い睡眠を守る目安</div>
+              <div>Gardiner et al. (2023) <em>Sleep Medicine Reviews</em> — <a class="paper-link" href="https://pubmed.ncbi.nlm.nih.gov/36870101/" target="_blank" rel="noopener noreferrer">PubMed ↗</a></div>
+            </div>
+            <div class="paper-item">
+              <div class="paper-title">5. 睡眠時間以上に「平日・休日の規則正しさ（SRI）」が重要</div>
+              <div>Windred et al. (2024) <em>SLEEP</em> — <a class="paper-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/" target="_blank" rel="noopener noreferrer">PMC全文を見る ↗</a></div>
+            </div>
+            <div class="paper-item">
+              <div class="paper-title">6. 起床後30分の「睡眠慣性」を最小化する</div>
+              <div>Hilditch &amp; McHill (2019) <em>Nature and Science of Sleep</em> — <a class="paper-link" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6710480/" target="_blank" rel="noopener noreferrer">PMC全文を見る ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <div class="bottom-nav-inner">
+      <button id="navToday" type="button" class="nav-tab" data-tab="today" aria-current="page">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <span>きょう</span>
+      </button>
+      <button id="navRecords" type="button" class="nav-tab" data-tab="records">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <path d="m7 14 4-4 4 3 5-6"></path>
+        </svg>
+        <span>きろく</span>
+      </button>
+      <button id="navSetup" type="button" class="nav-tab" data-tab="setup">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <span>ととのえる</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Goodnight Curtain Overlay -->
+  <div id="goodnightCurtain" class="goodnight-curtain" role="dialog" aria-modal="true" aria-labelledby="curtainTitle">
+    <div class="breath-orb" aria-hidden="true"></div>
+    <p class="curtain-eyebrow">GOOD NIGHT</p>
+    <h2 id="curtainTitle" class="curtain-spark">明日の朝は、ここから始めよう</h2>
+    <p id="curtainSub" class="curtain-sub">スマホを伏せて、ゆっくり目を閉じてね。</p>
+    <button id="closeCurtainBtn" type="button" class="curtain-close">画面に戻る</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "Sola — 毎朝、やりたくて目が覚める",
+  "short_name": "Sola",
+  "description": "睡眠科学と「明日の楽しみ」で、毎朝スッキリ自然に起きるための超シンプル・モーニングコンパニオン",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDFBF7",
+  "theme_color": "#FDFBF7",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
