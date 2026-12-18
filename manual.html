@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>使い方マニュアル｜Sola — 毎朝、やりたくて目が覚める</title>
+  <meta name="description" content="Sola（ソラ）の各機能の使い方と、なぜその機能があるのか（科学的・心理的根拠）をわかりやすくまとめた公式マニュアル。" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    body {
+      padding-bottom: calc(44px + env(safe-area-inset-bottom));
+    }
+
+    .manual-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: hsla(36, 48%, 97%, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+    }
+
+    .manual-topbar-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 14px 7px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.18s var(--ease), transform 0.14s var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-link:hover {
+      background: var(--surface-hover);
+    }
+
+    .back-link:active {
+      transform: scale(0.97);
+    }
+
+    .manual-main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .toc-pill {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      transition: border-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+
+    .toc-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-deep);
+    }
+
+    .cycle-flow {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .cycle-flow {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cycle-step {
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cycle-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .cycle-desc {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .section-anchor {
+      scroll-margin-top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0;
+    }
+
+    .section-title {
+      margin: 2px 0 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      word-break: auto-phrase;
+    }
+
+    .how-box {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .how-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .why-box {
+      background: var(--accent-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .why-heading {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-deep);
+      letter-spacing: 0.02em;
+    }
+
+    .why-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .cite-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .cite-note a {
+      color: var(--accent-deep);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .cite-note a:hover {
+      text-decoration: underline;
+    }
+
+    .qa-item {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .qa-item:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .qa-q {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .qa-a {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .dot-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+    }
+
+    .week-roadmap {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .week-roadmap strong {
+      color: var(--ink);
+    }
+
+    .manual-footer-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .manual-footer-cta a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body data-phase="morning">
+  <!-- Sticky Back Bar (PWA Friendly) -->
+  <header class="manual-topbar">
+    <div class="manual-topbar-inner">
+      <a id="topBackLink" href="./index.html" class="back-link">
+        <span aria-hidden="true">←</span>
+        <span>Sola に戻る</span>
+      </a>
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="" class="brand-mark" width="26" height="26" style="width: 26px; height: 26px; border-radius: 8px;" />
+        <span class="brand-name" style="font-size: 15px;">使い方マニュアル</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="manual-main">
+    <!-- Hero Intro -->
+    <section class="card card-hero">
+      <p class="hero-eyebrow">SOLA USER GUIDE</p>
+      <h1 class="hero-title">毎朝、やりたくて目が覚める仕組み</h1>
+      <p class="hero-sub">
+        Sola の各機能の使い方と、<strong>「なぜこの機能があるのか」</strong>（科学的・心理的な理由）をまとめています。普段はシンプルに使い、気になったところだけ読んでみてください。
+      </p>
+
+      <nav class="toc-strip" aria-label="マニュアル目次">
+        <a href="#sec-concept" class="toc-pill">全体像</a>
+        <a href="#sec-setup" class="toc-pill">初回1回の設定</a>
+        <a href="#sec-morning" class="toc-pill">☀️ 朝</a>
+        <a href="#sec-day" class="toc-pill">🌤️ 日中</a>
+        <a href="#sec-night" class="toc-pill">🌙 夜（最重要）</a>
+        <a href="#sec-records" class="toc-pill">📊 きろく</a>
+        <a href="#sec-qa" class="toc-pill">Q&amp;A</a>
+      </nav>
+    </section>
+
+    <!-- 1. Concept -->
+    <section id="sec-concept" class="section-anchor">
+      <div>
+        <p class="section-kicker">01 / CONCEPT</p>
+        <h2 class="section-title">なぜ「アラーム」ではなく前日から整えるのか？</h2>
+      </div>
+
+      <article class="card">
+        <p class="how-box">
+          「布団から出られない」「起きて1時間ボーッとする」という悩みは、朝の気合いやアラーム音の大きさでは解決しません。Sola は <strong>身体が自然に目覚める状態（生理面）</strong> と <strong>起きたくなる理由（心理面）</strong> を前日の午後〜夜から仕込む24時間サイクルで設計しています。
+        </p>
+
+        <div class="cycle-flow">
+          <div class="cycle-step">
+            <span class="cycle-tag">STEP 1｜日中</span>
+            <span class="cycle-desc">カフェイン締切 ＋ 15分だけ動いて夜の眠気を仕込む</span>
+          </div>
+          <div class="cycle-step">
+            <span class="cycle-tag">STEP 2｜夜</span>
+            <span class="cycle-desc">明日の楽しみを1行セット ＋ おやすみ儀式でスマホ終了</span>
+          </div>
+          <div class="cycle-step">
+            <span class="cycle-tag">STEP 3｜起床30分前</span>
+            <span class="cycle-desc">スマート照明の「人工の夜明け」で脳をゆっくり起こす</span>
+          </div>
+          <div class="cycle-step">
+            <span class="cycle-tag">STEP 4｜朝</span>
+            <span class="cycle-desc">やりたいことで起動 ＋ 光と朝食 ＋ 1タップ記録</span>
+          </div>
+        </div>
+
+        <p class="how-box" style="font-size: 13px;">
+          ※ 右上の <strong>「朝｜日中｜夜」</strong> は現在時刻に合わせて自動で切り替わります（朝 4:00〜10:59／日中 11:00〜19:59／夜 20:00〜3:59）。手動タップでいつでも別の時間帯の画面を見られます。
+        </p>
+      </article>
+    </section>
+
+    <!-- 2. Setup -->
+    <section id="sec-setup" class="section-anchor">
+      <div>
+        <p class="section-kicker">02 / ONE-TIME SETUP</p>
+        <h2 class="section-title">最初に1回だけやること（「ととのえる」タブ）</h2>
+      </div>
+
+      <article class="feature-card">
+        <h3 class="feature-title">💡 スマート照明で「人工の夜明け」＆「夜の自動減光」</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>お持ちのスマート照明アプリで、起床30分前（例：<code>07:00</code>）から起床時刻（<code>07:30</code>）にかけて明るさ10%暖色→100%白昼色へ自動点灯。夜は目標就寝の1時間前に30%電球色へ落とすスケジュールを1回だけ登録します。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            遮光カーテンで真っ暗なままアラーム音だけで起こされると、脳が「まだ真夜中だ」と錯覚して強い眠気（睡眠慣性）が長引きます。起床30分前から徐々に明るくなる「人工の夜明け」は、朝の眠気を有意に減らし覚醒感を高めることが実証されています。1回設定すれば、毎日操作ゼロで勝手に効き続ける最強の仕組みです。
+          </p>
+          <span class="cite-note">根拠：van de Werken et al. (2010) <em>Journal of Sleep Research</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/20408928/" target="_blank" rel="noopener noreferrer">PubMed ↗</a></span>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">⌚ iPhone / Apple Watch 睡眠集中モード連動 ＆ ホーム画面追加</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>iPhone「ヘルスケア」の睡眠スケジュールで就寝準備を60分前に設定し、Apple Watch は手首の振動アラームにします。あわせて Safari の共有ボタンから Sola を「ホーム画面に追加」しておきます。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            夜の通知を自動で静かにして夜更かしの誘惑を断ち、朝は不快な電子音ではなく優しい振動で目覚めるためです。また、ホーム画面から1タップで開けるようにしておくと「URLを探す手間」がなくなり、習慣が自然と続きます。
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Morning -->
+    <section id="sec-morning" class="section-anchor">
+      <div>
+        <p class="section-kicker">03 / MORNING（4:00〜11:00）</p>
+        <h2 class="section-title">☀️ 朝モードの使い方と理由</h2>
+      </div>
+
+      <article class="feature-card">
+        <h3 class="feature-title">1. 「今朝やりたいこと」カード ＆ 完了ボタン</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>昨夜セットした1行が大きく表示されます。取り掛かれたら／終わったら<strong>「今朝のやりたいことを始める」</strong>をタップ。「書き換える」で気分に合わせて変更もできます。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            「アラームに起こされる（義務）」から、<strong>「昨日の自分が楽しみにしていたことをやる（内発的なワクワク）」</strong>へ脳のモードを切り替えるためです。目を開けた瞬間にやりたいことが視界に入ると、布団から出るエネルギーが湧きやすくなります。
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">2. 「今朝の調子は？」（5段階タップ）＋ 起床時刻の自動記録</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span><code>☀️絶好調</code>〜<code>🌫️つらい</code>を1タップするだけ。タップした時刻が自動で今朝の起床時刻として記録されます（後から開いた時は右上の時刻をタップして修正OK）。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            毎日の入力負担を「1タップ」まで極限に減らしつつ、「どの習慣をやった翌朝に調子が良かったか」と「平日・休日の起床リズムのズレ」を裏側で自動集計するためです。
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">3. 起きて30分のウォームアップ（光・朝食の2チェック）</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>起きて30分以内に「明るい光・朝日を浴びた」「午前がだるくならない朝食（卵・納豆・ご飯・プロテイン等）にした」ができたらタップします。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            起床直後30分は脳が最も働きにくい「睡眠慣性」のピークです。この時間に明るい光を浴びると覚醒感・エネルギー感が高まり、さらに菓子パンだけ・欠食を避けて<strong>血糖値の急上昇（スパイク）を抑える朝食</strong>をとることで、午前中の強い眠気やだるさを防げることが大規模研究で実証されています。
+          </p>
+          <span class="cite-note">根拠：Hilditch &amp; McHill (2019) / Vallat et al. (2022) <em>Nature Communications</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9675783/" target="_blank" rel="noopener noreferrer">PMC全文 ↗</a></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Day -->
+    <section id="sec-day" class="section-anchor">
+      <div>
+        <p class="section-kicker">04 / DAYTIME（11:00〜20:00）</p>
+        <h2 class="section-title">🌤️ 日中モードの使い方と理由</h2>
+      </div>
+
+      <article class="feature-card">
+        <h3 class="feature-title">1. 今日のカフェイン締切カウントダウン ＆ 達成チェック</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>今週の目標就寝時刻から自動計算された締切時刻（例：目標 <code>01:30</code> 就寝なら <code>16:42 まで</code>）が表示されます。締切以降は水・麦茶・ルイボスティー・デカフェ等に切り替えられたらタップ。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            24研究のメタ解析で、通常のコーヒー（約107mg）でも<strong>就寝の8.8時間前</strong>を過ぎると総睡眠時間が短縮し、深い睡眠が減ることが示されています。就寝時刻を今後前倒ししていくと、今までの15時コーヒーが睡眠の質を削り始めるため、目標就寝に連動して自動逆算しています。
+          </p>
+          <span class="cite-note">根拠：Gardiner et al. (2023) <em>Sleep Medicine Reviews</em> — <a href="https://pubmed.ncbi.nlm.nih.gov/36870101/" target="_blank" rel="noopener noreferrer">PubMed ↗</a></span>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">2. 「今日、15分だけ体を動かした」チェック</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>外を歩く・階段を使う・軽いストレッチなど、合計15分ほど体を動かせたら1タップ。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            翌朝の覚醒度を決める変更可能な主要因子の1つが<strong>「前日の身体活動量」</strong>です。デスクワーク中心だと夜に自然な眠気（睡眠圧）が溜まらず夜更かししやすくなるため、ハードルの低い「15分」を目安にしています。
+          </p>
+          <span class="cite-note">根拠：Vallat et al. (2022) <em>Nature Communications</em></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. Night -->
+    <section id="sec-night" class="section-anchor">
+      <div>
+        <p class="section-kicker">05 / NIGHT（20:00〜4:00）— 最重要パート</p>
+        <h2 class="section-title">🌙 夜モードの使い方と理由</h2>
+      </div>
+
+      <article class="feature-card">
+        <h3 class="feature-title">1. 「明日の朝やりたいこと」1行セット ＋ おやすみ画面</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>明日の朝のちょっとした楽しみを1行書くか、下の4つの候補チップから1タップし、<strong>「おやすみ（スマホを置く）」</strong>を押します。画面全体が暗い暖色の呼吸アニメーション画面に変わるので、そのままスマホを伏せて就寝します。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            夜ついスマホを1時間以上見て寝落ちしてしまうのは、「今日を終わらせる区切り」がないためです。就寝前の明るい画面光はメラトニン分泌を抑え、体内時計を遅らせて<strong>翌朝の覚醒度を直接下げる</strong>ことが証明されています。意識を「明日の朝の楽しみ」へ向け、画面を暗く閉じる儀式を作ることでスマホ寝落ちを根本から断ちます。
+          </p>
+          <span class="cite-note">根拠：Chang et al. (2015) <em>PNAS</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4313820/" target="_blank" rel="noopener noreferrer">PMC全文 ↗</a></span>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">2. 今週の段階シフト目標（02:00 → 01:30 → 01:15 → …）</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>最初は無理のない <code>01:30</code> からスタート。目標時刻（＋15分以内）におやすみできた日が3日貯まると、自動で「15分だけ早めてみる？」と提案が出るので、自分のペースで1タップ進めます。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            体内時計は急に2時間も前倒しできないため、いきなり「0時就寝」を目指すと眠れず逆にスマホを見て挫折してしまいます。<strong>15〜30分ずつ段階的に前倒しする</strong>ことで、平日の慢性的な睡眠不足（5.5時間睡眠）を無理なく解消できます。
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. Records -->
+    <section id="sec-records" class="section-anchor">
+      <div>
+        <p class="section-kicker">06 / WEEKLY RHYTHM</p>
+        <h2 class="section-title">📊 ふり返りと設定（「きろく」タブ）</h2>
+      </div>
+
+      <article class="feature-card">
+        <h3 class="feature-title">1. 平日・休日の起床差（目標：1.0時間以内）</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>平日と休日の起床時刻が記録されると、その差が自動で再計算されます（初期値 <code>3.0h</code> からどれだけ縮まったかを確認）。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            大規模コホート研究により、睡眠時間そのもの以上に<strong>「毎日同じ時刻に寝起きする規則正しさ（睡眠規則性指数：SRI）」</strong>が、パフォーマンスや健康の強力な予測因子であることが示されています。休日の寝だめ（3時間の時差ボケ）を縮めることが、毎朝スッキリ起きる一番の近道です。
+          </p>
+          <span class="cite-note">根拠：Windred et al. (2024) <em>SLEEP</em> — <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10782501/" target="_blank" rel="noopener noreferrer">PMC全文 ↗</a></span>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">2. 7日間の調子グラフ・習慣ドット・あなた専用の気づき</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>3日以上記録すると、「おやすみ儀式をした翌朝の平均調子」などの気づきが自動で表示されます。各日の右側にある4つの緑ドットは左から次の意味です。
+        </p>
+        <div class="dot-legend">
+          <span>① 🌙 おやすみ儀式</span>
+          <span>② 🏃 15分運動</span>
+          <span>③ ☕ カフェイン締切</span>
+          <span>④ ☀️ 朝の光 / 朝食</span>
+        </div>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            一般論よりも「自分の身体で本当に効いた」という実感が一番の継続力になります。細かい数値表ではなく「点と線」だけで、前日の行動と翌朝の調子のつながりを一目で感じられるようにしています。
+          </p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <h3 class="feature-title">3. 目標ペースの調整 ＆ バックアップ保存・復元</h3>
+        <p class="how-box">
+          <span class="how-label">使い方</span>目標就寝・起床時刻はいつでも変更可能（カフェイン締切も連動）。機種変更やPCへ移したい時は「バックアップ保存」でJSONを保存し、移行先で「データ復元」を押します。
+        </p>
+        <div class="why-box">
+          <span class="why-heading">なぜこの機能があるのか？</span>
+          <p class="why-text">
+            アカウント登録やログインの手間をゼロにしつつ、蓄積した大切なリズム記録を安心して引き継げるようにするためです。
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 7. First Week & Q&A -->
+    <section id="sec-qa" class="section-anchor">
+      <div>
+        <p class="section-kicker">07 / TIPS &amp; Q&amp;A</p>
+        <h2 class="section-title">最初の1週間の進め方 ＆ よくある質問</h2>
+      </div>
+
+      <article class="card">
+        <div class="section-heading"><span>最初の1週間のおすすめステップ</span></div>
+        <ol class="week-roadmap">
+          <li><strong>1日目</strong>：「ととのえる」タブで <strong>スマート照明の朝30分前点灯</strong> と <strong>ホーム画面追加</strong> だけ済ませる。</li>
+          <li><strong>2〜4日目</strong>：毎晩 <strong>「明日の朝やりたいこと」を1行選んで「おやすみ」を押す</strong> ことだけに集中する。</li>
+          <li><strong>5〜7日目</strong>：朝の1タップ記録＋日中のカフェイン締切・15分運動も気楽に試し、週末に「きろく」タブで変化を眺めてみる。</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <div class="qa-item">
+          <p class="qa-q">Q. 押し忘れた日があっても大丈夫？</p>
+          <p class="qa-a">全く問題ありません。完璧を目指すと続かなくなるので「気づいた時だけ1タップ」でOKです。特に夜の「おやすみ」ボタンだけでも押すと、翌朝の体感が一番早く変わります。</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Q. 深夜1時〜3時に「おやすみ」を押すと日付はどうなりますか？</p>
+          <p class="qa-a">深夜 0:00〜3:59 のおやすみ操作は、自動的に「今夜分の就寝記録＆数時間後の朝（今日）のやりたいこと」として正しく紐づくように作ってあるので、日付ズレを気にする必要はありません。</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Q. 休日はやっぱりもっと寝たいのですが…</p>
+          <p class="qa-a">平日が睡眠不足の間は休日に眠くなるのが自然です。無理に休日だけ早起きしようとせず、まずは平日の就寝時刻を段階シフトで15分ずつ早めていくと、休日に3時間も寝だめしなくて済む身体へ自然に移行していきます。</p>
+        </div>
+        <div class="qa-item">
+          <p class="qa-q">Q. 記録したデータは他の人に見られませんか？</p>
+          <p class="qa-a">記録はすべてお使いの端末のブラウザ内（localStorage）だけに保存され、外部サーバーには一切送信されません。開発者を含め、他の誰にも見られることはありません。</p>
+        </div>
+      </article>
+
+      <div class="manual-footer-cta">
+        <a id="bottomBackLink" href="./index.html" class="btn btn-primary">Sola の画面に戻る</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

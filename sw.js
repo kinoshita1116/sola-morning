@@ -1,7 +1,8 @@
-const CACHE_NAME = 'sola-morning-v1';
+const CACHE_NAME = 'sola-morning-v2';
 const ASSETS = [
   './',
   './index.html',
+  './manual.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
